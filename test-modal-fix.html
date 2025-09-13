@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Modal Fix</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <h2>Test Modal Fix</h2>
+        
+        <!-- Test Cart Items -->
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h4>Giỏ hàng Test</h4>
+                <div class="card">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center mb-3">
+                            <input type="checkbox" class="form-check-input me-3 item-checkbox" value="101" checked>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">Sản phẩm 1 (ID: 101)</h6>
+                                <p class="text-muted mb-0">Giá: 12.000.000 ₫</p>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold" data-line-total="101">12.000.000 ₫</div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex align-items-center mb-3">
+                            <input type="checkbox" class="form-check-input me-3 item-checkbox" value="109" checked>
+                            <div class="flex-grow-1">
+                                <h6 class="mb-1">Sản phẩm 2 (ID: 109)</h6>
+                                <p class="text-muted mb-0">Giá: 1.300.000 ₫</p>
+                            </div>
+                            <div class="text-end">
+                                <div class="fw-bold" data-line-total="109">1.300.000 ₫</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+                        Mở Modal (<span id="selected-count">2</span> sản phẩm)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="checkoutModalLabel">Xác nhận đặt hàng</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row mb-4">
+                        <div class="col-md-7">
+                            <h6>Thông tin sản phẩm</h6>
+                            <table class="table table-bordered" id="checkoutTable">
+                                <thead>
+                                    <tr>
+                                        <th>Sản phẩm</th>
+                                        <th>Số lượng</th>
+                                        <th>Đơn giá</th>
+                                        <th>Thành tiền</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="checkoutTableBody">
+                                    <tr data-product-id="101" style="display: none;">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="Anh/no-image.png" alt="Sản phẩm 1" class="me-2" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">
+                                                <div>
+                                                    <strong>Sản phẩm 1</strong>
+                                                    <br><small class="text-muted">Brand 1</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">1</td>
+                                        <td class="text-end">12.000.000 ₫</td>
+                                        <td class="text-end fw-bold">12.000.000 ₫</td>
+                                    </tr>
+                                    <tr data-product-id="109" style="display: none;">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="Anh/no-image.png" alt="Sản phẩm 2" class="me-2" style="width: 40px; height: 40px; object-fit: cover; border-radius: 4px;">
+                                                <div>
+                                                    <strong>Sản phẩm 2</strong>
+                                                    <br><small class="text-muted">Brand 2</small>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center">1</td>
+                                        <td class="text-end">1.300.000 ₫</td>
+                                        <td class="text-end fw-bold">1.300.000 ₫</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="col-md-5">
+                            <h6>Thông tin nhận hàng</h6>
+                            <div class="mb-3">
+                                <label class="form-label">Họ tên người nhận:</label>
+                                <input type="text" name="receiverName" class="form-control" value="Test User" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Số điện thoại:</label>
+                                <input type="text" name="phone" class="form-control" value="0123456789" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Địa chỉ nhận hàng:</label>
+                                <input type="text" name="address" class="form-control" value="Test Address" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Tổng cộng (đã gồm VAT):</label>
+                                <div class="h5 text-primary">0 ₫</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn btn-success">Xác nhận đặt hàng</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Hàm cập nhật bảng sản phẩm trong modal checkout
+        function updateCheckoutTable() {
+            console.log('=== updateCheckoutTable called ===');
+            
+            // Tìm tất cả checkbox đã chọn
+            const selectedCheckboxes = document.querySelectorAll('.item-checkbox:checked');
+            console.log('Selected checkboxes found:', selectedCheckboxes.length);
+            
+            // Tìm table body trong modal
+            const tableBody = document.getElementById('checkoutTableBody');
+            console.log('Table body found:', tableBody);
+            
+            if (!tableBody) {
+                console.error('❌ Table body not found!');
+                return;
+            }
+            
+            // Tìm tất cả rows trong table
+            const rows = tableBody.querySelectorAll('tr');
+            console.log('Table rows found:', rows.length);
+            
+            // Debug: Log tất cả rows và data-product-id
+            rows.forEach((row, index) => {
+                const productId = row.getAttribute('data-product-id');
+                console.log(`Row ${index}: data-product-id = ${productId}, display = ${row.style.display}`);
+                console.log(`Row ${index} HTML:`, row.outerHTML);
+            });
+            
+            // Ẩn tất cả các hàng trước
+            rows.forEach(row => {
+                row.style.display = 'none';
+            });
+            
+            // Xóa thông báo "không có sản phẩm" nếu có
+            const existingNoItemsRow = tableBody.querySelector('tr td[colspan="4"]');
+            if (existingNoItemsRow) {
+                existingNoItemsRow.parentElement.remove();
+            }
+            
+            // Hiển thị chỉ các sản phẩm được chọn
+            let shownCount = 0;
+            selectedCheckboxes.forEach(checkbox => {
+                const productId = checkbox.value;
+                console.log('Processing checkbox for product ID:', productId);
+                
+                // Tìm row tương ứng với product ID
+                const row = tableBody.querySelector(`tr[data-product-id="${productId}"]`);
+                console.log('Found row for product', productId, ':', row);
+                
+                if (row) {
+                    row.style.display = 'table-row';
+                    console.log('✅ Showing row for product:', productId);
+                    shownCount++;
+                } else {
+                    console.log('❌ No row found for product:', productId);
+                }
+            });
+            
+            // Nếu không có sản phẩm nào được chọn, hiển thị thông báo
+            if (selectedCheckboxes.length === 0 || shownCount === 0) {
+                console.log('No products selected, showing empty message');
+                const noItemsRow = document.createElement('tr');
+                noItemsRow.innerHTML = '<td colspan="4" class="text-center text-muted">Không có sản phẩm nào được chọn</td>';
+                tableBody.appendChild(noItemsRow);
+            }
+            
+            console.log('=== updateCheckoutTable completed ===');
+            console.log('Shown products count:', shownCount);
+        }
+
+        // Hàm cập nhật tổng tiền trong modal
+        function updateModalTotal() {
+            const selectedCheckboxes = document.querySelectorAll('.item-checkbox:checked');
+            let selectedTotal = 0;
+            
+            selectedCheckboxes.forEach(checkbox => {
+                const productId = checkbox.value;
+                const lineTotalElement = document.querySelector(`[data-line-total="${productId}"]`);
+                
+                if (lineTotalElement) {
+                    const lineTotalText = lineTotalElement.innerText;
+                    const cleanText = lineTotalText.replace(/[^\d,.]/g, '').replace(/\./g, '').replace(/,/g, '');
+                    const lineTotal = parseFloat(cleanText);
+                    
+                    if (!isNaN(lineTotal)) {
+                        selectedTotal += lineTotal;
+                    }
+                }
+            });
+            
+            // Tính VAT và tổng cộng
+            const vat = selectedTotal * 0.1;
+            const total = selectedTotal + vat;
+            
+            // Format tiền tệ
+            const formatter = new Intl.NumberFormat('vi-VN', {
+                style: 'currency',
+                currency: 'VND'
+            });
+            
+            // Cập nhật hiển thị tổng tiền trong modal
+            const modalTotalElement = document.querySelector('#checkoutModal .h5.text-primary');
+            if (modalTotalElement) {
+                modalTotalElement.innerText = formatter.format(total);
+            }
+            
+            console.log('Modal total updated:', {
+                subtotal: formatter.format(selectedTotal),
+                vat: formatter.format(vat),
+                total: formatter.format(total)
+            });
+        }
+
+        // Xử lý sự kiện khi modal hiển thị
+        document.addEventListener('DOMContentLoaded', function() {
+            var checkoutModal = document.getElementById('checkoutModal');
+            if (checkoutModal) {
+                checkoutModal.addEventListener('show.bs.modal', function () {
+                    console.log('=== Modal is showing ===');
+                    
+                    // Đảm bảo có ít nhất một sản phẩm được chọn
+                    const allCheckboxes = document.querySelectorAll('.item-checkbox');
+                    const checkedCheckboxes = document.querySelectorAll('.item-checkbox:checked');
+                    
+                    console.log('Total checkboxes:', allCheckboxes.length);
+                    console.log('Checked checkboxes:', checkedCheckboxes.length);
+                    
+                    // Nếu không có sản phẩm nào được chọn, tự động chọn tất cả
+                    if (checkedCheckboxes.length === 0 && allCheckboxes.length > 0) {
+                        console.log('No products selected, auto-selecting all products');
+                        allCheckboxes.forEach(checkbox => {
+                            checkbox.checked = true;
+                        });
+                    }
+                    
+                    // Cập nhật bảng sản phẩm trong modal
+                    updateCheckoutTable();
+                    
+                    // Cập nhật tổng tiền trong modal
+                    updateModalTotal();
+                    
+                    console.log('=== Modal setup completed ===');
+                });
+            }
+            
+            // Xử lý sự kiện khi checkbox thay đổi
+            const checkboxes = document.querySelectorAll('.item-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    console.log('Checkbox changed:', this.value, this.checked);
+                    
+                    // Cập nhật modal nếu đang mở
+                    if (document.getElementById('checkoutModal').classList.contains('show')) {
+                        updateCheckoutTable();
+                        updateModalTotal();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

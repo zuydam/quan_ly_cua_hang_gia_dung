@@ -1,0 +1,536 @@
+/****************************************** 
+  1. RESET CSS 
+******************************************/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/****************************************** 
+  2. BODY
+******************************************/
+body {
+    background-color: #fff; /* Màu nền trang */
+    color: #333; /* Màu chữ mặc định */
+}
+
+/****************************************** 
+  3. HEADER & NAV
+******************************************/
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    /* Sử dụng gradient để đẹp hơn */
+    background: linear-gradient(to right, #333, #444);
+    padding: 15px 50px;
+    color: #fff;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav {
+    flex-grow: 1;
+    text-align: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+nav ul li {
+    position: relative;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    padding: 12px 20px;
+    display: block;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+}
+
+/* Dropdown menu (ẩn mặc định) */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 42px;
+    left: 0;
+    background: white;
+    list-style: none;
+    width: 180px;
+    border-radius: 5px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+    padding: 8px 0;
+    z-index: 1000; /* Đảm bảo menu hiển thị trên cùng */
+}
+
+/* Hiển thị dropdown khi hover */
+.dropdown:hover .dropdown-menu {
+    display: block;
+    z-index: 1000;
+}
+
+.dropdown-menu li {
+    text-align: center;
+}
+
+.dropdown-menu li a {
+    color: black;
+    padding: 10px;
+    display: block;
+    transition: 0.3s;
+}
+
+.dropdown-menu li:hover {
+    background: #f4f4f4;
+}
+
+/****************************************** 
+  4. SLIDER
+******************************************/
+.slider {
+    position: relative;
+    width: 100%;
+    height: 500px; /* Điều chỉnh chiều cao theo ý muốn */
+    overflow: hidden;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s ease-in-out;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+/* Ảnh trong slider */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Đảm bảo ảnh lấp đầy mà không bị méo */
+}
+
+/* Slogan trên ảnh */
+.slogan {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 10px 20px;
+    border-radius: 8px;
+    opacity: 0; /* Ẩn trước khi chạy animation */
+    animation: fadeSlogan 1s ease-in-out 0.5s forwards; 
+    /* 0.5s là thời gian trễ trước khi slogan xuất hiện */
+}
+
+/* Keyframes cho slogan */
+@keyframes fadeSlogan {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -60%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+/* CSS cho ô tìm kiếm */
+.search-box {
+    position: absolute;
+    bottom: 100px; /* Điều chỉnh vị trí theo chiều dọc */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px; /* Chiều rộng của ô tìm kiếm */
+    /*background: rgba(255, 255, 255, 0.8); /* Nền trắng với độ mờ nhẹ */
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.search-box form {
+    display: flex;
+}
+
+.search-box input[type="text"] {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    background: #3498db;
+    color: #fff;
+    border: 1px solid #3498db;
+    border-left: none;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0;
+    transition: background 0.3s ease;
+}
+
+.search-box button:hover {
+    background: #2980b9;
+}
+
+/****************************************** 
+  5. LÝ DO LỰA CHỌN CHÚNG TÔI
+******************************************/
+.reasons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 20px auto;
+    max-width: 1200px;
+}
+
+.reason-item {
+    display: flex;
+    align-items: center;
+    flex: 1 1 calc(25% - 20px);
+    margin: 10px;
+    padding: 15px;
+    background: #f5f5f5;
+    border-radius: 8px;
+    transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.reason-item img {
+    width: 50px;
+    height: 50px;
+    margin-right: 15px;
+}
+
+.reason-text {
+    text-align: left;
+}
+
+.reason-item:hover {
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    transform: translateY(-5px);
+}
+
+/****************************************** 
+  6. MAIN CONTENT
+******************************************/
+main {
+    max-width: 1200px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+/****************************************** 
+  7. PRODUCT LIST 
+******************************************/
+.product-list {
+    margin-top: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/****************************************** 
+  8. PRODUCT ITEM (CẬP NHẬT)
+******************************************/
+.product-item {
+    width: 250px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+    text-align: center;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    /* Sử dụng flexbox để căn chỉnh các thành phần bên trong */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.product-item img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.product-item h3 {
+    margin: 10px 0;
+    font-size: 18px;
+    height: 40px; /* Cố định chiều cao tiêu đề */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-item p {
+    font-size: 16px;
+    color: #e74c3c;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Nút thêm vào giỏ hàng */
+.product-item button {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 10px;
+    width: 100%;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.product-item button:hover {
+    background: #2980b9;
+}
+
+/* Hiệu ứng hover sản phẩm */
+.product-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Phần tin tức */
+/* Phần tin tức */
+.news-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.news-section h2 {
+    text-align: center;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+/* Container hiển thị hiệu ứng cuốn */
+.news-carousel {
+    overflow: hidden;
+    position: relative;
+    padding: 10px 0;
+}
+
+/* Track chứa các ô tin tức và di chuyển tự động */
+.news-track {
+    display: flex;
+    gap: 20px;              /* Khoảng cách giữa các ô tin tức */
+    /* Đảm bảo các ô được hiển thị theo hàng ngang */
+    flex-wrap: nowrap;
+    /* Animation tự động cuốn từ phải qua trái */
+    animation: scrollCards 20s linear infinite;
+}
+
+/* Các ô tin tức (card) */
+.news-item {
+    flex: 0 0 auto;         /* Không co giãn, giữ kích thước cố định */
+    width: 250px;           /* Kích thước cố định cho mỗi ô */
+    height: 350px;          /* Chiều cao cố định */
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    /* Căn giữa nội dung bên trong */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 15px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.news-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.news-item img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.news-item h3 {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.news-item p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.btn-readmore {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #3498db;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.btn-readmore:hover {
+    background: #2980b9;
+}
+
+/* Keyframes cho hiệu ứng cuốn */
+@keyframes scrollCards {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Dịch chuyển bằng đúng một nửa chiều rộng của track vì track chứa 2 lần danh sách tin tức */
+        transform: translateX(-50%);
+    }
+}
+
+
+/****************************************** 
+  9. FOOTER 
+******************************************/
+.footer-container {
+    background: #f8f8f8;
+    padding: 40px 20px;
+    text-align: left;
+    color: #333;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 250px;
+    margin: 10px;
+}
+
+.footer-logo {
+    width: 150px;
+    margin-bottom: 10px;
+}
+
+.subscribe-form input {
+    padding: 10px;
+    width: 70%;
+    border: 1px solid #ddd;
+}
+
+.subscribe-form button {
+    padding: 10px;
+    background: #ff6600;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.footer-link {
+    color: #ff6600;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease-in-out;
+}
+
+.footer-link:hover {
+    color: #cc3300;
+    text-decoration: underline;
+}
+
+.footer-column h4 {
+    color: #000;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.footer-column p {
+    color: #444;
+    font-weight: bold;
+}
+
+.social-icons img {
+    width: 30px;
+    margin: 5px;
+}
+
+.payment-icons img {
+    width: 50px;
+    margin: 5px;
+}
+
+/****************************************** 
+  10. RESPONSIVE
+******************************************/
+@media screen and (max-width: 768px) {
+    /* Sắp xếp lại lý do chọn chúng tôi */
+    .reason-item {
+        flex: 1 1 calc(50% - 20px);
+    }
+
+    /* Sản phẩm hiển thị 2 cột trên tablet */
+    .product-item {
+        width: 45%;
+    }
+
+    /* Footer xếp dọc */
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+.note {
+    background-color: #f0f0f0; /* Thay đổi màu nền theo ý bạn */
+    text-align: center;      /* Căn giữa nội dung */
+    padding: 20px;           /* Khoảng cách padding cho đẹp */
+}
+
+@media screen and (max-width: 480px) {
+    /* Sản phẩm hiển thị 1 cột trên mobile */
+    .product-item {
+        width: 100%;
+        padding: 10px;
+    }
+
+    .product-list {
+        gap: 10px;
+    }
+
+    /* Lý do chọn chúng tôi 1 cột trên mobile */
+    .reason-item {
+        flex: 1 1 100%;
+    }
+}

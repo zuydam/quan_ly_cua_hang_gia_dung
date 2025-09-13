@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Context path="/FashionShop-main">
+  <!-- MySQL Database Connection Settings -->
+  <Resource auth="Container" driverClassName="com.mysql.cj.jdbc.Driver" maxIdle="10" maxTotal="20" maxWaitMillis="-1" name="jdbc/fashionshop" password="14092004" type="javax.sql.DataSource" url="jdbc:mysql://localhost:3307/fashionshop?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=Asia/Ho_Chi_Minh&amp;autoReconnect=true&amp;useUnicode=true&amp;characterEncoding=UTF-8&amp;autoCommit=true&amp;connectionTimeout=30000&amp;idleTimeout=600000" username="root"/>
+  <!-- Prevent memory leaks -->
+  <WatchedResource>WEB-INF/web.xml</WatchedResource>
+  <WatchedResource>WEB-INF/tomcat-web.xml</WatchedResource>
+  <WatchedResource>${catalina.base}/conf/web.xml</WatchedResource>
+  <!-- Session timeout settings -->
+  <Manager pathname=""/>
+  <!-- Prevent MySQL connection cleanup issues -->
+  <Parameter name="mysql.cleanup.enabled" value="true"/>
+  <Parameter name="mysql.cleanup.timeout" value="5000"/>
+</Context>
